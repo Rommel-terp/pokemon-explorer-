@@ -1,0 +1,30 @@
+{
+  "name": "pokemon-explorer-",
+  "version": "1.0.0",
+  "description": "An interactive Pokemon Pokedex website for INST377",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rommel-terp/pokemon-explorer-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Rommel-terp/pokemon-explorer-/issues"
+  },
+  "homepage": "https://github.com/Rommel-terp/pokemon-explorer-#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
