@@ -44,6 +44,7 @@ const statValues = pokemon.stats.map(stat => stat.base_stat);
             <p>Abilities: ${pokemonAbilities}</p>
             <p>Height: ${pokemon.height}</p>
             <p>Weight: ${pokemon.weight}</p>
+            <button class="button" id="favoriteButton">Save to Favorites</button>
         </div>
 
          <div class="pokemon-chart">
@@ -52,6 +53,32 @@ const statValues = pokemon.stats.map(stat => stat.base_stat);
             </div>
             </div>
         `;
+
+        document.getElementById('favoriteButton').addEventListener('click', async () => {
+    try {
+        const response = await fetch('/api/favorites', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                pokemon_id: pokemon.id,
+                pokemon_name: pokemon.name,
+                pokemon_image: pokemon.sprites.front_default
+            })
+        });
+
+        if (response.ok) {
+            alert('Pokemon saved to favorites!');
+        } else {
+            alert('Unable to save Pokemon.');
+        }
+
+    } catch (error) {
+        console.log(error);
+        alert('Something went wrong while saving.');
+    }
+});
 
 
                 const chartCanvas = document.getElementById('pokemonChart');

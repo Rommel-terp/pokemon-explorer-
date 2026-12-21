@@ -1,6 +1,11 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 require('dotenv').config();
+const { createClient } = require('@supabase/supabase-js');
+const supabase = createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_KEY
+);
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -28,6 +33,48 @@ app.get('/api/pokemon/:name', async (req, res) => {
 
     } catch (error) {
         res.status(500).json({ error: 'Unable to get Pokemon information' });
+    }
+});
+
+app.get('/api/favorites', async (req, res) => {
+    try {
+        const { data, error } = await supabase
+            .from('favorites')
+            .select('*');
+
+        if (error) {
+            return res.status(500).json({ error: error.message });
+        }
+
+        res.json(data);
+
+    } catch (error) {
+        res.status(500).json({ error: 'Unable to get favorites' });
+    }
+});
+
+app.post('/api/favorites', async (req, res) => {
+    try {
+        const { pokemon_id, pokemon_name, pokemon_image } = req.body;
+
+        const { data, error } = await supabase
+            .from('favorites')
+            .insert([
+                {
+                    pokemon_id: pokemon_id,
+                    pokemon_name: pokemon_name,
+                    pokemon_image: pokemon_image
+                }
+            ]);
+
+        if (error) {
+            return res.status(500).json({ error: error.message });
+        }
+
+        res.json({ message: 'Pokemon saved to favorites!' });
+
+    } catch (error) {
+        res.status(500).json({ error: 'Unable to save favorite' });
     }
 });
 
