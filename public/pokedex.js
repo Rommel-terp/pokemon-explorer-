@@ -20,6 +20,7 @@ searchButton.addEventListener('click', async () => {
 
         document.getElementById('pokemonResults').innerHTML = `
             <h2>${pokemon.name.toUpperCase()}</h2>
+            <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}" width="200">
             <p>Pokemon Number: ${pokemon.id}</p>
             <p>Height: ${pokemon.height}</p>
             <p>Weight: ${pokemon.weight}</p>
