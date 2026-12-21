@@ -1,3 +1,5 @@
+let pokemonChart = null;
+
 const searchButton = document.getElementById('searchButton');
 
 searchButton.addEventListener('click', async () => {
@@ -45,11 +47,11 @@ const statValues = pokemon.stats.map(stat => stat.base_stat);
 
                 const chartCanvas = document.getElementById('pokemonChart');
 
-        if (window.pokemonChart) {
-            window.pokemonChart.destroy();
+        if (pokemonChart) {
+            pokemonChart.destroy();
         }
 
-        window.pokemonChart = new Chart(chartCanvas, {
+        pokemonChart = new Chart(chartCanvas, {
             type: 'bar',
             data: {
                 labels: statLabels,
