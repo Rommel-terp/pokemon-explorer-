@@ -18,15 +18,58 @@ searchButton.addEventListener('click', async () => {
 
         const pokemon = await response.json();
 
+
+        const pokemonTypes = pokemon.types.map(type => type.type.name).join(', ');
+
+        const pokemonAbilities = pokemon.abilities.map(ability => ability.ability.name).join(', ');
+
+        const pokemonStats = pokemon.stats.map(stat => {
+    return `<p>${stat.stat.name}: ${stat.base_stat}</p>`;
+}).join('');
+
+const statLabels = pokemon.stats.map(stat => stat.stat.name);
+
+const statValues = pokemon.stats.map(stat => stat.base_stat);
+
         document.getElementById('pokemonResults').innerHTML = `
             <h2>${pokemon.name.toUpperCase()}</h2>
-            <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}" width="200">
+            <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}" width="450">
             <p>Pokemon Number: ${pokemon.id}</p>
+            <p>Type: ${pokemonTypes}</p>
+            <p>Abilities: ${pokemonAbilities}</p>
             <p>Height: ${pokemon.height}</p>
             <p>Weight: ${pokemon.weight}</p>
+            <h3>Base Stats</h3> ${pokemonStats}
         `;
 
+
+                const chartCanvas = document.getElementById('pokemonChart');
+
+        if (window.pokemonChart) {
+            window.pokemonChart.destroy();
+        }
+
+        window.pokemonChart = new Chart(chartCanvas, {
+            type: 'bar',
+            data: {
+                labels: statLabels,
+                datasets: [{
+                    label: pokemon.name.toUpperCase() + ' Base Stats',
+                    data: statValues
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    
     } catch (error) {
+            console.log(error);
         document.getElementById('pokemonResults').innerHTML = '<p>Something went wrong. Please try again.</p>';
     }
 });
