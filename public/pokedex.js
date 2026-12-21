@@ -115,3 +115,53 @@ const statValues = pokemon.stats.map(stat => stat.base_stat);
         document.getElementById('pokemonResults').innerHTML = '<p>Something went wrong. Please try again.</p>';
     }
 });
+
+
+async function loadFavorites() {
+    try {
+        const response = await fetch('/api/favorites');
+        const favorites = await response.json();
+
+        const favoritesList = document.getElementById('favoritesList');
+
+        if (favorites.length === 0) {
+            favoritesList.innerHTML = '<p>No favorites saved yet.</p>';
+            return;
+        }
+
+        favoritesList.innerHTML = favorites.map(pokemon => `
+            <div>
+                <img src="${pokemon.pokemon_image}" alt="${pokemon.pokemon_name}" width="120">
+                <h3>${pokemon.pokemon_name.toUpperCase()}</h3>
+                <p>Pokemon Number: ${pokemon.pokemon_id}</p>
+            </div>
+        `).join('');
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+loadFavorites();
+
+
+const pokemonMap = L.map('pokemonMap').setView([20, 0], 2);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(pokemonMap);
+
+L.marker([-3.4653, -62.2159]).addTo(pokemonMap)
+    .bindPopup('Bulbasaur - Amazon Rainforest');
+
+L.marker([19.8968, -155.5828]).addTo(pokemonMap)
+    .bindPopup('Charmander - Hawaii volcanic regions');
+
+L.marker([41.8781, -87.6298]).addTo(pokemonMap)
+    .bindPopup('Squirtle - Great Lakes');
+
+L.marker([35.0116, 135.7681]).addTo(pokemonMap)
+    .bindPopup('Pikachu - Forests near Kyoto, Japan');
+
+L.marker([60.472, 8.4689]).addTo(pokemonMap)
+    .bindPopup('Lapras - Norwegian coastal waters');
