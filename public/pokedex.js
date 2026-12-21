@@ -35,13 +35,22 @@ const statValues = pokemon.stats.map(stat => stat.base_stat);
 
         document.getElementById('pokemonResults').innerHTML = `
             <h2>${pokemon.name.toUpperCase()}</h2>
+
+            <div class="pokemon-layout">
+            <div class="pokemon-info">
             <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}" width="450">
             <p>Pokemon Number: ${pokemon.id}</p>
             <p>Type: ${pokemonTypes}</p>
             <p>Abilities: ${pokemonAbilities}</p>
             <p>Height: ${pokemon.height}</p>
             <p>Weight: ${pokemon.weight}</p>
-            <h3>Base Stats</h3> ${pokemonStats}
+        </div>
+
+         <div class="pokemon-chart">
+            <h3>Base Stats</h3> 
+                <canvas id="pokemonChart"></canvas>
+            </div>
+            </div>
         `;
 
 
@@ -62,6 +71,10 @@ const statValues = pokemon.stats.map(stat => stat.base_stat);
             },
             options: {
                 responsive: true,
+                animation: {
+                duration: 700,
+                easing: 'easeOutQuart'
+             },
                 scales: {
                     y: {
                         beginAtZero: true
